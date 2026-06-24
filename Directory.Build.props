@@ -1,0 +1,25 @@
+<Project>
+  <!--
+    Game install root is auto-detected per OS from Steam's default locations.
+    To override, set GameRoot (or GameManaged / EplPlugin individually) in Directory.Build.props.user.
+  -->
+  <PropertyGroup Condition="'$(GameRoot)' == '' AND '$(OS)' == 'Windows_NT'">
+    <GameRoot Condition="Exists('C:\Program Files (x86)\Steam\steamapps\common\TCG Card Shop Simulator')">C:\Program Files (x86)\Steam\steamapps\common\TCG Card Shop Simulator</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' AND Exists('C:\Program Files\Steam\steamapps\common\TCG Card Shop Simulator')">C:\Program Files\Steam\steamapps\common\TCG Card Shop Simulator</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' AND Exists('D:\Steam\steamapps\common\TCG Card Shop Simulator')">D:\Steam\steamapps\common\TCG Card Shop Simulator</GameRoot>
+  </PropertyGroup>
+
+  <PropertyGroup Condition="'$(GameRoot)' == '' AND '$(OS)' != 'Windows_NT'">
+    <GameRoot Condition="Exists('$(HOME)/.local/share/Steam/steamapps/common/TCG Card Shop Simulator')">$(HOME)/.local/share/Steam/steamapps/common/TCG Card Shop Simulator</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' AND Exists('$(HOME)/.steam/steam/steamapps/common/TCG Card Shop Simulator')">$(HOME)/.steam/steam/steamapps/common/TCG Card Shop Simulator</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' AND Exists('$(HOME)/.var/app/com.valvesoftware.Steam/data/Steam/steamapps/common/TCG Card Shop Simulator')">$(HOME)/.var/app/com.valvesoftware.Steam/data/Steam/steamapps/common/TCG Card Shop Simulator</GameRoot>
+    <GameRoot Condition="'$(GameRoot)' == '' AND Exists('$(HOME)/Library/Application Support/Steam/steamapps/common/TCG Card Shop Simulator')">$(HOME)/Library/Application Support/Steam/steamapps/common/TCG Card Shop Simulator</GameRoot>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <GameManaged Condition="'$(GameManaged)' == '' AND '$(GameRoot)' != ''">$(GameRoot)/Card Shop Simulator_Data/Managed</GameManaged>
+    <EplPlugin Condition="'$(EplPlugin)' == '' AND '$(GameRoot)' != ''">$(GameRoot)/BepInEx/plugins/EnhancedPrefabLoader</EplPlugin>
+  </PropertyGroup>
+
+  <Import Project="Directory.Build.props.user" Condition="Exists('Directory.Build.props.user')" />
+</Project>
